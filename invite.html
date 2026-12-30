@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Ministry Messenger Invitation">
+<meta property="og:description" content="Tap to connect on Ministry Messenger.">
+<title>Ministry Messenger Invitation</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main.home a.button { display: block; max-width: 320px; margin: 20px auto; padding: 15px 20px; border-radius: 16px; background: #752644; color: #fff; text-decoration: none; font-weight: 700; }
+main.home a.second { background: transparent; color: var(--maroon); border: 2px solid var(--gold); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="home">
+<h1>You're Invited</h1>
+<div id="ready" hidden>
+<p><strong id="from">Someone</strong> would like to connect with you on Ministry Messenger.</p>
+<p><strong>Step 1.</strong> If you don't have the app yet, get it and set it up first.</p>
+<a class="button second" href="https://apps.apple.com/us/app/ministry-messenger/id6810893818">Get Ministry Messenger</a>
+<p><strong>Step 2.</strong> Come back to this page and accept.</p>
+<a class="button" id="accept" href="#">Accept Invitation</a>
+<p>If nothing happens when you tap Accept, open this page in Safari and tap it again.</p>
+</div>
+<p id="missing">This invitation link is incomplete. Please ask the person who invited you to send it again.</p>
+<p><a href="support.html">Support</a> <a href="privacy.html">Privacy Policy</a></p>
+</main>
+<script>
+// The code and name follow the # so they are never sent to the web server.
+function show() {
+  var details = new URLSearchParams(location.hash.slice(1));
+  var code = details.get("code") || "";
+  document.getElementById("from").textContent = (details.get("from") || "").trim().slice(0, 80) || "Someone";
+  var ok = /^[A-Za-z0-9_-]{6,100}$/.test(code);
+  document.getElementById("ready").hidden = !ok;
+  document.getElementById("missing").hidden = ok;
+  if (ok) document.getElementById("accept").href = "ministrymessenger://connect?code=" + encodeURIComponent(code);
+}
+show();
+addEventListener("hashchange", show);
+</script>
+</body>
+</html>
